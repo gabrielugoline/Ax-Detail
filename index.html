@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Lavação, Detalhamento, Proteção, Higienização"> 
+    <meta name="author" content="Gate Development"> 
+    <title>AX DETAIL - Lavação Automotiva</title>
+    <!-- Font Awesome -->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="shortcut icon" href="images/logo2.png">
+</head>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const header = document.getElementById('header');
+
+    window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 80);
+    });
+});
+</script>
+
+
+
+<body>
+
+<!-- NAVBAR -->
+<header id="header">
+    <div class="container nav-container">
+        <a class="logo" href="index.html">
+            <img src="images/logo.png" alt="AX Detail">
+        </a>
+
+        <!-- Botão Hamburguer -->
+        <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav class="nav" id="mainNav">
+            <ul>
+                <li><a href="#home" class="active">Início</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#diferenciais">Diferenciais</a></li>
+                <li><a href="#precos">Valores</a></li>
+                <li><a href="#galeria">Galeria</a></li>
+                <li><a href="#contato">Contato</a></li>
+                <li><a href="about.html">Sobre nós</a></li>
+            </ul>
+
+            <a href="https://wa.me/5548988642221" class="btn-agenda">
+                <i class="fab fa-whatsapp"></i>
+                (48) 9 8864-2221
+            </a>
+        </nav>
+    </div>
+</header>
+
+ <!-- ***** Preloader Start ***** -->
+<!-- COOKIE BANNER -->
+<div class="cookie-banner" id="cookieBanner">
+    <h4>Controle sua privacidade</h4>
+
+    <p>
+        Ao clicar em <strong>Aceitar</strong>, você concorda com o uso de cookies
+        para melhorar sua experiência e ações de marketing.
+    </p>
+
+    <div class="cookie-buttons">
+        <button class="rejeitar" id="rejeitarCookies">Rejeitar</button>
+        <button class="aceitar" id="aceitarCookies">Aceitar</button>
+    </div>
+</div>
+<style> 
+    .cookie-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    border-top: 3px solid #5BC068;
+    box-shadow: 0 -5px 25px rgba(0,0,0,0.25);
+    padding: 18px 25px;
+    font-size: 14px;
+    z-index: 100000; /* MAIOR que o preloader */
+}
+
+.cookie-banner h4 {
+    margin: 0;
+    color: #5BC068;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.cookie-banner p {
+    margin: 10px 0;
+    color: #333;
+}
+
+.cookie-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.cookie-buttons button {
+    padding: 10px 22px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.cookie-buttons .rejeitar {
+    background: transparent;
+    border: 1px solid #333;
+}
+
+.cookie-buttons .aceitar {
+    background: #5BC068;
+    color: #000;
+}
+
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const banner = document.getElementById("cookieBanner");
+    const aceitar = document.getElementById("aceitarCookies");
+    const rejeitar = document.getElementById("rejeitarCookies");
+
+    if (localStorage.getItem("cookiesAceitos")) {
+        banner.style.display = "none";
+    }
+
+    aceitar.addEventListener("click", () => {
+        localStorage.setItem("cookiesAceitos", "true");
+        banner.style.display = "none";
+    });
+
+    rejeitar.addEventListener("click", () => {
+        localStorage.setItem("cookiesAceitos", "false");
+        banner.style.display = "none";
+    });
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.preco-card').forEach(card => {
+        card.addEventListener('click', () => {
+            const link = card.getAttribute('data-link');
+            if (link) {
+                window.location.href = link;
+            }
+        });
+    });
+});
+</script>
+
+
+  <!-- ***** Preloader End ***** -->
+
+<!-- Banner -->
+<section id="banner">
+    <div class="banner-overlay"></div>
+    <div class="banner-content">
+        <img src="images/logo2.png" alt="AX Detail" class="banner-logo">
+        <h1>Seu automóvel merece padrão de excelência</h1>
+        <p>Proteção, brilho e valorização do seu automóvel em cada detalhe.</p>
+        <a href="agendamento.html" class="btn-saiba-mais"><i class="fas fa-arrow-right"></i> Agendar horário!</a>
+    </div>
+</section>
+<!-- Fim Banner -->
+
+
+
+<!-- Serviços -->
+<section id="servicos" class="services">
+    <div class="services-top">
+        <div class="services-title">
+            <span>NOSSOS SERVIÇOS</span>
+            <h2>Oferecemos serviços<br>de alto padrão</h2>
+        </div>
+
+        <div class="services-text">
+            <p>
+                Trabalhamos com produtos profissionais e técnicas modernas para garantir
+                o máximo cuidado, proteção e valorização do seu veículo. Cada serviço é
+                executado com atenção aos mínimos detalhes, respeitando a pintura e os
+                materiais originais.
+            </p>
+
+            <p>
+                Oferecemos desde lavagens técnicas até serviços completos de higienização
+                e cristalização de vidros, atendendo carros e motos com o mesmo padrão de
+                qualidade e acabamento.
+            </p>
+        </div>
+    </div>
+
+    <div class="services-grid">
+    <!-- CARD DESTAQUE (SERVIÇO PREMIUM) -->
+    <div class="service-card dark">
+        <h3>
+            <i class="fas fa-gem"></i>
+            <strong>Descontaminação de chuva ácida</strong>
+        </h3>
+        <p>
+            Remoção técnica de marcas de chuva ácida, minerais e contaminantes impregnados nos vidros, restaurando transparência, suavidade ao toque e melhorando a visibilidade e segurança.
+        </p>
+    </div>
+
+    <!-- IMAGEM -->
+    <div class="service-card image">
+        <img src="images/servico1.jpg" alt="Polimento automotivo">
+    </div>
+
+    <!-- TEXTO -->
+    <div class="service-card text">
+        <h3>
+            <i class="fas fa-car"></i>
+            <strong>Lavação Detalhada</strong>
+        </h3>
+        <p>
+            Limpeza detalhada interna e externa do veículo, incluindo carroceria, rodas, pneus, vidros e acabamento. Remove sujeiras do dia a dia, restaura o visual e deixa o carro limpo, protegido e com aparência renovada.
+        </p>
+    </div>
+
+    <!-- IMAGEM -->
+    <div class="service-card image">
+        <img src="images/servico2.jpg" alt="Lavação automotiva">
+    </div>
+
+    <!-- TEXTO ESCURO -->
+    <div class="service-card dark">
+        <h3>
+            <i class="fas fa-spray-can-sparkles"></i>
+            <strong>Higienização Profunda</strong>
+        </h3>
+        <p>
+            Limpeza completa de bancos, carpetes e teto, removendo sujeiras
+            impregnadas, manchas, odores e ácaros, proporcionando conforto e
+            sensação de carro novo.
+        </p>
+    </div>
+
+    <!-- IMAGEM -->
+    <div class="service-card image">
+        <img src="images/servico3.jpg" alt="Higienização interna">
+    </div>
+</div>
+
+</section>
+<!-- Fim Serviços -->
+
+
+<!-- AGENDAMENTO -->
+<section class="agendamento">
+    <div class="agendamento-overlay"></div>
+
+    <div class="agendamento-content">
+        <h2> <i class="fa-regular fa-calendar"></i> Clique no botão abaixo!</h2>
+        <p>
+            Confira os horários disponíveis para garantir o cuidado
+            que seu automóvel merece.
+        </p>
+
+        <a href="agendamento.html" target="_blank" class="btn-agendar">
+            <i class="fas fa-arrow-right"></i> Agende agora o seu horário
+        </a>
+    </div>
+</section>
+
+<!-- Diferenciais -->
+<section id="diferenciais" class="diferenciais">
+    <div class="section-header"> 
+    <span>NOSSOS DIFERENCIAIS </span>
+    <h2>Excelência em cada detalhe</h2>
+    </div>
+
+    <div class="diferenciais-grid" >
+        <div class="diferencial-item" > 
+            <div class="icon-box" >
+                <i class="fa fa-tint"></i>
+            </div>
+            <h3>Sistema Profissional<br>de Lavagem</h3>
+            <p>
+                Utilizamos produtos automotivos profissionais e técnicas seguras
+                que preservam a pintura e evitam riscos ou danos ao verniz.
+            </p>
+        </div>
+
+        <div class="diferencial-item">
+            <div class="icon-box">
+                <i class="fa fa-shield"></i>
+            </div>
+            <h3>Garantia de<br>Qualidade</h3>
+            <p>
+                Todos os serviços são executados com padrão profissional,
+                garantindo acabamento superior e satisfação do cliente.
+            </p>
+        </div>
+
+        <div class="diferencial-item">
+            <div class="icon-box">
+                <i class="fa fa-clock"></i>
+            </div>
+            <h3>Serviço Rápido<br>e Eficiente</h3>
+            <p>
+                Processos otimizados para entregar lavagem, higienização
+                e brilho com agilidade, sem perder qualidade.
+            </p>
+        </div>
+
+        <div class="diferencial-item">
+            <div class="icon-box">
+                <i class="fa fa-star"></i>
+            </div>
+            <h3>Produtos de<br>Alta Qualidade</h3>
+            <p>
+                Trabalhamos apenas com ceras, shampoos e produtos
+                premium para proteção e brilho duradouro.
+            </p>
+        </div>
+
+    </div>
+</section>
+<!-- Fim Diferenciais -->
+
+
+
+
+
+<!-- PREÇOS -->
+<section id="precos" class="precos">
+    <div class="precos-header">
+        <span>TABELA DE VALORES</span>
+        <h2>Escolha o serviço ideal para você</h2>
+    </div>
+
+    <div class="precos-grid">
+
+        <!-- DUCHA -->
+        <div class="preco-card">
+            <div class="preco-icon">
+                <i class="fas fa-shower"></i>
+            </div>
+            <h3>Ducha</h3>
+            <p class="descricao">Somente lavagem externa</p>
+            <div class="preco-valor">A partir de <strong>R$ 19,90</strong></div>
+            <ul class="preco-list">
+                <li><i class="fas fa-car"></i> Hatch <span>R$ 19,90</span></li>
+                <li><i class="fas fa-car-side"></i> Sedan <span>R$ 19,90</span></li>
+                <li><i class="fas fa-truck-monster"></i> SUV <span>R$ 25,00</span></li>
+                <li><i class="fas fa-truck-pickup"></i> Picape <span>R$ 30,00</span></li>
+                <li><i class="fas fa-bus"></i> Van <span>R$ 50,00</span></li>
+            </ul>
+        </div>
+
+        <!-- LAVAÇÃO SIMPLES -->
+        <div class="preco-card">
+            <div class="preco-icon">
+                <i class="fas fa-soap"></i>
+            </div>
+            <h3>Lavação Simples</h3>
+            <p class="descricao">Lavagem, secagem externa e pretinho</p>
+            <div class="preco-valor">A partir de <strong>R$ 29,90</strong></div>
+            <ul class="preco-list">
+                <li><i class="fas fa-car"></i> Hatch <span>R$ 29,90</span></li>
+                <li><i class="fas fa-car-side"></i> Sedan <span>R$ 29,90</span></li>
+                <li><i class="fas fa-truck-monster"></i> SUV <span>R$ 35,00</span></li>
+                <li><i class="fas fa-truck-pickup"></i> Picape <span>R$ 45,00</span></li>
+                <li><i class="fas fa-bus"></i> Van <span>R$ 70,00</span></li>
+            </ul>
+        </div>
+
+        <!-- LAVAÇÃO COMPLETA -->
+        <div class="preco-card">
+            <div class="preco-icon">
+                <i class="fa-solid fa-water"></i>
+            </div>
+            <h3>Lavação Completa</h3>
+            <p class="descricao">Lavagem externa e interna com cera</p>
+            <div class="preco-valor">A partir de <strong>R$ 80,00</strong></div>
+            <ul class="preco-list">
+                <li><i class="fas fa-car"></i> Hatch <span>R$ 80,00</span></li>
+                <li><i class="fas fa-car-side"></i> Sedan <span>R$ 90,00</span></li>
+                <li><i class="fas fa-truck-monster"></i> SUV <span>R$ 100,00</span></li>
+                <li><i class="fas fa-truck-pickup"></i> Picape <span>R$ 120,00</span></li>
+                <li><i class="fas fa-bus"></i> Van <span>R$ 200,00</span></li>
+            </ul>
+        </div>
+
+        <!-- LAVAÇÃO DETALHADA - NOVO SERVIÇO -->
+<div class="preco-card">
+    <div class="preco-icon">
+        <i class="fas fa-gem"></i>
+    </div>
+    <h3>Lavação Detalhada</h3>
+    <p class="descricao">Limpeza profunda interna e externa com técnicas profissionais</p>
+    <div class="preco-valor">A partir de <strong>R$ 129,90</strong></div>
+    <ul class="preco-list">
+        <li>Limpeza profunda e minuciosa</li>
+        <li>Proteção da pintura</li>
+        <li>Revitalização de plásticos e pneus</li>
+        <li>Acabamento premium</li>
+    </ul>
+
+</div>
+
+         <!-- COMBO ESPECIAL -->
+        <div class="preco-card destaque">
+            <div class="preco-icon">
+                <i class="fas fa-crown"></i>
+            </div>
+            <h3>COMBO ESPECIAL</h3>
+            <p class="descricao">Lavagem completa + descontaminação + cristalização de pára-brisa</p>
+            <div class="preco-valor">A partir de <strong>R$ 180,00</strong></div>
+            <ul class="preco-list">
+                <li>Lavagem completa externa e interna</li>
+                <li>Descontaminação de pára-brisa</li>
+                <li>Cristalização de pára-brisa</li>
+                <li>Valido para todos os tipos de veículos</li>
+                <li>Preço único <strong>R$ 180,00</strong></li>
+            </ul>
+            <div class="badge-promocao">
+                <i class="fas fa-bolt"></i> PROMOÇÃO
+            </div>
+        </div>
+
+
+        <!-- HIGIENIZAÇÃO -->
+        <div class="preco-card">
+            <div class="preco-icon">
+                <i class="fas fa-spray-can-sparkles"></i>
+            </div>
+            <h3>Higienização</h3>
+            <p class="descricao">Bancos, carpetes e teto</p>
+            <div class="preco-valor">A partir de <strong>R$ 150,00</strong></div>
+            <ul class="preco-list">
+                <li><i class="fas fa-car"></i> Hatch <span>R$ 150,00</span></li>
+                <li><i class="fas fa-car-side"></i> Sedan <span>R$ 170,00</span></li>
+                <li><i class="fas fa-truck-monster"></i> SUV <span>R$ 190,00</span></li>
+                <li><i class="fas fa-truck-pickup"></i> Picape <span>R$ 220,00</span></li>
+                <li><i class="fas fa-bus"></i> Van <span>R$ 250,00</span></li>
+            </ul>
+        </div>
+        
+        <!-- MOTO -->
+        <div class="preco-card">
+            <div class="preco-icon">
+                <i class="fas fa-motorcycle"></i>
+            </div>
+            <h3>Moto</h3>
+            <p class="descricao">Lavagem completa</p>
+            <div class="preco-valor">A partir de <strong>R$ 60,00</strong></div>
+            <ul class="preco-list">
+                <li><i class="fas fa-motorcycle"></i> Pequena <span>R$ 60,00</span></li>
+                <li><i class="fas fa-motorcycle"></i> Média <span>R$ 70,00</span></li>
+                <li><i class="fas fa-motorcycle"></i> Grande <span>R$ 80,00</span></li>
+            </ul>
+        </div>
+
+       
+
+        
+
+    </div>
+</section>
+
+<script>
+   // JavaScript CORRIGIDO para os cards de preço
+document.addEventListener('DOMContentLoaded', function() {
+    const precoCards = document.querySelectorAll('.preco-card');
+    let activeCard = null;
+    
+    // Para cada card
+    precoCards.forEach(card => {
+        let clickCount = 0;
+        let clickTimer;
+        
+        // Evento de clique/toque
+        card.addEventListener('click', function(e) {
+            e.preventDefault();
+            clickCount++;
+            
+            clearTimeout(clickTimer);
+            
+            // Primeiro clique - mostra/esconde lista
+            if (clickCount === 1) {
+                clickTimer = setTimeout(() => {
+                    // Fecha o card anterior se houver
+                    if (activeCard && activeCard !== card) {
+                        activeCard.classList.remove('show-list');
+                    }
+                    
+                    // Alterna a lista deste card
+                    card.classList.toggle('show-list');
+                    
+                    // Atualiza card ativo
+                    if (card.classList.contains('show-list')) {
+                        activeCard = card;
+                    } else {
+                        activeCard = null;
+                    }
+                    
+                    clickCount = 0;
+                }, 300); // Aguarda 300ms para ver se é clique duplo
+            }
+            // Segundo clique rápido - redireciona
+            else if (clickCount === 2) {
+                clearTimeout(clickTimer);
+                clickCount = 0;
+                
+                // Redireciona para agendamento (pode mudar o link se quiser)
+                window.location.href = 'agendamento.html';
+            }
+        });
+        
+        // Para mobile - touchstart é mais responsivo
+        card.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            this.classList.toggle('show-list');
+        });
+    });
+    
+    // Fecha a lista ao clicar fora (para desktop)
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.preco-card') && activeCard) {
+            activeCard.classList.remove('show-list');
+            activeCard = null;
+        }
+    });
+    
+    // Fecha lista ao rolar a página (opcional)
+    window.addEventListener('scroll', function() {
+        if (activeCard) {
+            activeCard.classList.remove('show-list');
+            activeCard = null;
+        }
+    });
+});
+</script>
+<!-- Fim PREÇOS -->
+
+
+<!-- GALERIA -->
+<section id="galeria" class="galeria">
+    <div class="galeria-header">
+        <span>NOSSA GALERIA</span>
+        <h2>Confira alguns serviços realizados por nós!</h2>
+    </div>
+
+    <div class="galeria-grid">
+
+        <div class="galeria-item grande">
+            <a href="https://www.instagram.com/axdetail_" target="_blank">
+                <img src="images/galeria4.jpg" alt="Polimento técnico automotivo">
+                <div class="overlay">
+                    <h3>Remoção de manchas</h3>
+                    <span>Brilho profundo</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="galeria-item">
+            <a href="https://www.instagram.com/axdetail_" target="_blank">
+                <img src="images/galeria1.jpg" alt="Lavagem simples automotiva">
+                <div class="overlay">
+                    <h3>Lavação Simples</h3>
+                    <span>Limpeza externa eficiente</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="galeria-item">
+            <a href="https://www.instagram.com/axdetail_" target="_blank">
+                <img src="images/galeria2.jpg" alt="Higienização interna automotiva">
+                <div class="overlay">
+                    <h3>Higienização Interna</h3>
+                    <span>Bancos, carpetes e teto</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="galeria-item largo">
+            <a href="https://www.instagram.com/axdetail_" target="_blank">
+                <img src="images/galeria5.jpg" alt="Lavagem completa automotiva">
+                <div class="overlay">
+                    <h3>Lavação Completa</h3>
+                    <span>Externa, interna e cera</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="galeria-item">
+            <a href="https://www.instagram.com/axdetail_" target="_blank">
+                <img src="images/galeria6.jpg" alt="Detalhamento de moto">
+                <div class="overlay">
+                    <h3>Detalhamento de Moto</h3>
+                    <span>Limpeza e acabamento total</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="galeria-item">
+            <a href="https://www.instagram.com/axdetail_" target="_blank">
+                <img src="images/galeria3.jpg" alt="Ducha automotiva">
+                <div class="overlay">
+                    <h3>Ducha Automotiva</h3>
+                    <span>Lavagem externa rápida</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="galeria-item largo">
+            <a href="https://www.instagram.com/axdetail_" target="_blank">
+                <img src="images/galeria7.jpg" alt="Detalhamento automotivo completo">
+                <div class="overlay">
+                    <h3>Detalhamento Completo</h3>
+                    <span>Cuidado total do veículo</span>
+                </div>
+            </a>
+        </div>
+
+    </div>
+</section>
+<!-- Fim Galeria -->
+
+
+
+
+<script>
+// Menu Mobile Simples
+document.addEventListener('DOMContentLoaded', function() {
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    
+    if (menuToggle && mainNav) {
+        menuToggle.addEventListener('click', function() {
+            mainNav.classList.toggle('active');
+        });
+        
+        // Fechar menu ao clicar em links
+        mainNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function() {
+                mainNav.classList.remove('active');
+            });
+        });
+    }
+});
+</script>
+
+
+<!-- Footer -->
+<footer class="footer" id="contato">
+    <div class="footer-container">
+
+        <!-- LOGO / BRAND -->
+        <div class="footer-brand">
+            <img src="images/logo2.png" alt="AX Detail">
+            <p>
+                Lavação automotiva especializada em cuidado, brilho e proteção.
+            </p>
+        </div>
+
+        <!-- HORÁRIO -->
+        <div class="footer-box">
+            <h3><i class="fas fa-clock"></i> Funcionamento</h3>
+            <p>Segunda à Sábado</p>
+            <p><strong>08:00 às 19:00</strong></p>
+            <p class="endereco">
+                <i class="fas fa-map-marker-alt"></i>
+                Rua José Leonídio Vieira, 90<br>
+                Passa Vinte – Palhoça
+            </p>
+        </div>
+
+        <!-- CONTATO -->
+        <div class="footer-box">
+            <h3><i class="fas fa-phone"></i> Contato</h3>
+            <p>
+                <i class="fas fa-phone-alt"></i>
+                +48 98864-2221
+            </p>
+            <p>
+                <i class="fab fa-whatsapp"></i>
+                Atendimento via WhatsApp
+            </p>
+
+            <div class="footer-social">
+                <a href="https://www.instagram.com/axdetail_" target="_blank">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</footer>
+
+<!-- BARRA FINAL -->
+<div class="footer-bottom">
+    <p>© 2026 <strong>AX Detail</strong> — Todos os direitos reservados.</p>
+
+    <div class="dev">
+        <span>Desenvolvido por</span>
+        <a href="https://www.gatedev.com.br" target="_blank">
+            <img src="images/gate.png" alt="Gate Development">
+        </a>
+    </div>
+</div>
+<script>
+// Atualiza o link ativo na navbar conforme scroll
+document.addEventListener('DOMContentLoaded', function() {
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav ul li a');
+    
+    function updateActiveLink() {
+        let current = '';
+        
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            
+            if (scrollY >= (sectionTop - 200)) {
+                current = section.getAttribute('id');
+            }
+        });
+        
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${current}`) {
+                link.classList.add('active');
+            }
+        });
+    }
+    
+    window.addEventListener('scroll', updateActiveLink);
+    
+    // Atualiza também quando a página carrega
+    updateActiveLink();
+    
+    // Suaviza o scroll para as âncoras
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            
+            const targetId = this.getAttribute('href');
+            
+            // Só impede o comportamento se for âncora
+            if (targetId.startsWith('#')) {
+                e.preventDefault();
+                
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 80, // Ajuste para a altura da navbar
+                        behavior: 'smooth'
+                    });
+                    
+                    // Atualiza a classe active
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            }
+            
+        });
+    });
+});
+
+</script>
+
+    <!-- Footer End -->
+
+    <script src="script.js"></script>
+</body>
+</html>

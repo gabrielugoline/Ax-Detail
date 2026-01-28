@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Conheça Diogo Alessandro Machado, fundador da AX Detail - A história por trás do alto padrão de qualidade e cuidado automotivo">
+    <meta name="author" content="Gate Development">
+    <title>AX Detail - Sobre Nós</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="shortcut icon" href="images/logo2.png">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* RESET E ESTILOS GERAIS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #0e0e0e 0%, #1a1a1a 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* VAR */
+        :root {
+            --green: #5BC068;
+            --dark-bg: #0e0e0e;
+            --card-bg: #171717;
+            --border-color: rgba(255,255,255,0.1);
+        }
+
+        /* CONTAINER */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* NAVBAR (mantendo o mesmo estilo) */
+        #header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(14, 14, 14, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(91, 192, 104, 0.2);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo img {
+            height: 50px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo img:hover {
+            transform: scale(1.05);
+        }
+
+        .nav ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+
+        .nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav ul li a:hover {
+            color: var(--green);
+        }
+
+        .nav ul li a.active {
+            color: var(--green);
+        }
+
+        .nav ul li a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 2px;
+            background: var(--green);
+            transition: width 0.3s ease;
+        }
+
+        .nav ul li a:hover::after,
+        .nav ul li a.active::after {
+            width: 100%;
+        }
+
+        .btn-agenda {
+            background: linear-gradient(135deg, var(--green), #3fa956);
+            color: #000;
+            padding: 11px 22px;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.35s ease;
+        }
+
+        .btn-agenda:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(91,192,104,0.5);
+        }
+
+        /* MAIN CONTENT - ABOUT PAGE */
+        .main-content {
+            padding: 140px 0 80px;
+            min-height: calc(100vh - 200px);
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+            background: linear-gradient(45deg, #5BC068, #4CAF50);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .page-header p {
+            color: #aaa;
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* ABOUT HERO SECTION */
+        .about-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 80px;
+            padding: 40px 0;
+        }
+
+        @media (max-width: 992px) {
+            .about-hero {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        /* BIO IMAGE */
+        .bio-image {
+            position: relative;
+            text-align: center;
+        }
+
+        .bio-image img {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            border: 3px solid rgba(91, 192, 104, 0.3);
+            transition: transform 0.5s ease;
+        }
+
+        .bio-image img:hover {
+            transform: translateY(-10px);
+        }
+
+        .image-border {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            border: 2px solid var(--green);
+            border-radius: 25px;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        /* BIO CONTENT */
+        .bio-content h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        .bio-content .subtitle {
+            color: var(--green);
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bio-content .subtitle::before {
+            content: '';
+            width: 30px;
+            height: 2px;
+            background: var(--green);
+        }
+
+        /* BIOGRAPHY TEXT */
+        .biography-text {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .biography-text::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--green), #3fa857);
+        }
+
+        .biography-text p {
+            font-size: 17px;
+            color: #e0e0e0;
+            margin-bottom: 25px;
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        .biography-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .quote-section {
+            background: rgba(91, 192, 104, 0.1);
+            border-left: 4px solid var(--green);
+            padding: 30px 40px;
+            margin: 40px 0;
+            border-radius: 0 15px 15px 0;
+            position: relative;
+        }
+
+        .quote-section p {
+            font-size: 20px;
+            font-style: italic;
+            color: #fff;
+            margin: 0;
+            text-align: left;
+        }
+
+        .quote-icon {
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            color: var(--green);
+            font-size: 30px;
+            background: rgba(14, 14, 14, 0.9);
+            padding: 0 10px;
+        }
+
+        /* VALUES SECTION */
+        .values-section {
+            margin-top: 80px;
+            padding-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .values-section h3 {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 50px;
+            color: #fff;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .value-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(91, 192, 104, 0.3);
+            background: rgba(91, 192, 104, 0.05);
+        }
+
+        .value-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(91, 192, 104, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+            color: var(--green);
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover .value-icon {
+            background: var(--green);
+            color: #000;
+            transform: scale(1.1);
+        }
+
+        .value-card h4 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .value-card p {
+            color: #aaa;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* SIGNATURE */
+        .signature {
+            text-align: right;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .signature-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--green);
+            margin-bottom: 5px;
+        }
+
+        .signature-title {
+            color: #aaa;
+            font-size: 16px;
+        }
+
+        /* CTA SECTION */
+        .cta-section {
+            text-align: center;
+            margin-top: 80px;
+            padding: 50px;
+            background: linear-gradient(135deg, rgba(91, 192, 104, 0.1), rgba(91, 192, 104, 0.05));
+            border-radius: 20px;
+            border: 1px solid rgba(91, 192, 104, 0.2);
+        }
+
+        .cta-section h3 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .cta-section p {
+            color: #aaa;
+            font-size: 18px;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--green), #3fa857);
+            color: #000;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(91, 192, 104, 0.3);
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(91, 192, 104, 0.5);
+        }
+
+        /* FOOTER (mantendo mesmo estilo) */
+        .footer {
+            background: radial-gradient(circle at top, #111, #0b0b0b);
+            padding: 70px 8% 60px;
+            color: #fff;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 60px;
+            align-items: start;
+        }
+
+        .footer-brand img {
+            max-width: 160px;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand p {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .footer-box h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-box h3 i {
+            color: var(--green);
+        }
+
+        .footer-box p {
+            font-size: 14px;
+            color: #bbb;
+            margin-bottom: 10px;
+        }
+
+        .footer-box p i {
+            color: var(--green);
+            margin-right: 8px;
+        }
+
+        .footer-box .endereco {
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+
+        .footer-social {
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: #151515;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 20px;
+            transition: 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            background: var(--green);
+            transform: translateY(-4px);
+        }
+
+       /* BARRA FINAL */ 
+.footer-bottom {
+    background: #090909;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 15px 8%;
+    display: flex;
+    align-items: center;
+}
+
+.footer-bottom .container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Itens normais (lado esquerdo) */
+.footer-bottom .left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Logo / Dev (lado direito) */
+.footer-bottom .dev {
+    margin-left: auto; /* empurra para a direita */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Texto */
+.footer-bottom .dev span {
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* Link */
+.footer-bottom .dev a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+.footer-bottom .dev a:hover {
+    opacity: 0.8;
+}
+
+/* Imagem */
+.footer-bottom .dev img {
+    width: 90px;
+    height: auto;
+    opacity: 0.9;
+    transition: all 0.3s ease;
+}
+
+.footer-bottom .dev img:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+
+
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 120px 0 60px;
+            }
+
+            .page-header h1 {
+                font-size: 32px;
+            }
+
+            .page-header p {
+                font-size: 16px;
+            }
+
+            .bio-content h2 {
+                font-size: 28px;
+            }
+
+            .biography-text {
+                padding: 30px 20px;
+            }
+
+            .biography-text p {
+                font-size: 16px;
+            }
+
+            .quote-section {
+                padding: 20px 25px;
+            }
+
+            .quote-section p {
+                font-size: 18px;
+            }
+
+            .values-section h3 {
+                font-size: 28px;
+            }
+
+            .cta-section {
+                padding: 30px 20px;
+            }
+
+            .cta-section h3 {
+                font-size: 26px;
+            }
+
+            .footer {
+                padding: 50px 20px 40px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+
+            .nav ul {
+                gap: 15px;
+            }
+
+            .btn-agenda {
+                padding: 9px 18px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .about-hero {
+                padding: 0;
+            }
+
+            .bio-image img {
+                max-width: 300px;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-brand,
+            .footer-box {
+                text-align: center;
+            }
+
+            .footer-box h3 {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header id="header">
+    <div class="container nav-container">
+        <a class="logo" href="index.html">
+            <img src="images/logo.png" alt="AX Detail">
+        </a>
+
+        <!-- Botão Hamburguer -->
+        <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav class="nav" id="mainNav">
+            <ul>
+                <li><a href="index.html#home" class="active">Início</a></li>
+                <li><a href="index.html#servicos">Serviços</a></li>
+                <li><a href="index.html#diferenciais">Diferenciais</a></li>
+                <li><a href="index.html#precos">Valores</a></li>
+                <li><a href="index.html#galeria">Galeria</a></li>
+                <li><a href="index.html#contato">Contato</a></li>
+                <li><a href="about.html">Sobre nós</a></li>
+            </ul>
+
+            <a href="https://wa.me/5548988642221" class="btn-agenda">
+                <i class="fab fa-whatsapp"></i>
+                (48) 9 8864-2221
+            </a>
+        </nav>
+    </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+    <div class="container">
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+            <h1>Sobre a AX Detail</h1>
+            <p>Conheça a história e os valores por trás do nosso compromisso com a excelência automotiva</p>
+        </div>
+
+        <!-- ABOUT HERO SECTION -->
+        <section class="about-hero">
+            <div class="bio-image">
+                <img src="images/ceo.jpg" alt="Diogo Alessandro Machado - Fundador da AX Detail">
+                <div class="image-border"></div>
+            </div>
+
+            <div class="bio-content">
+                <h2>Diogo Alessandro Machado</h2>
+                <div class="subtitle">Fundador da AX Detail</div>
+                <p style="color: #aaa; margin-bottom: 20px; font-size: 16px;">
+                    Empreendedor e apaixonado por automóveis, transformou sua experiência de vida em um padrão de excelência que define cada serviço da AX Detail.
+                </p>
+            </div>
+        </section>
+
+        <!-- BIOGRAPHY SECTION -->
+        <section class="biography-text">
+            <p><strong>Meu nome é Diogo Alessandro Machado.</strong> Sou empreendedor e fundador da AX, uma marca construída com base em disciplina, técnica e alto padrão de qualidade.</p>
+            
+            <p>Minha trajetória começou cedo. Aos 11 anos, tive meu primeiro contato com lavação automotiva e, desde então, o cuidado com veículos passou a fazer parte da minha rotina. Foi nesse início que aprendi, na prática, a importância do capricho, da responsabilidade e da atenção aos detalhes, valores que carrego até hoje.</p>
+            
+            <p>Com o passar do tempo, essa experiência foi sendo lapidada. Mais tarde, minha atuação na Força Aérea Brasileira fortaleceu princípios como disciplina, comprometimento e execução precisa, que hoje se refletem diretamente na forma como cada serviço da AX é realizado.</p>
+
+            <div class="quote-section">
+                <div class="quote-icon">
+                    <i class="fas fa-quote-left"></i>
+                </div>
+                <p>"Aquilo que começou ainda na infância nunca foi apenas um trabalho. Sempre existiu um cuidado genuíno, uma atenção natural aos detalhes e o desejo constante de fazer bem feito."</p>
+            </div>
+            
+            <p>Ao longo dessa jornada, ficou claro que aquilo que começou ainda na infância nunca foi apenas um trabalho. Sempre existiu um cuidado genuíno, uma atenção natural aos detalhes e o desejo constante de fazer bem feito. A AX nasceu desse sentimento: transformar dedicação em propósito. Cada serviço carrega respeito pelo veículo, zelo em cada etapa e o compromisso de entregar um resultado que realmente faça a diferença.</p>
+            
+            <p>Hoje, a AX é a expressão de tudo o que aprendi ao longo dessa caminhada. Cada serviço é executado com atenção real, respeito pelo veículo e compromisso com o resultado. Mais do que uma lavação, a AX representa cuidado, proteção e a certeza de que cada carro recebe o mesmo nível de dedicação que eu teria com um veículo meu.</p>
+            
+            <p class="highlight" style="font-size: 20px; color: var(--green); font-weight: 600; text-align: center; margin-top: 30px;">
+                <strong>AX não é sobre lavar carros. É sobre cuidado, padrão e confiança.</strong>
+            </p>
+
+            <div class="signature">
+                <div class="signature-name">Diogo Alessandro Machado</div>
+                <div class="signature-title">Fundador & CEO da AX Detail</div>
+            </div>
+        </section>
+
+        <!-- VALUES SECTION -->
+        <section class="values-section">
+            <h3>Nossos Valores</h3>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h4>Alto Padrão</h4>
+                    <p>Excelência em cada detalhe, utilizando técnicas profissionais e produtos de qualidade superior.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-hands"></i>
+                    </div>
+                    <h4>Cuidado Genuíno</h4>
+                    <p>Tratamos cada veículo com o mesmo zelo e atenção que teríamos com um carro próprio.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4>Proteção Total</h4>
+                    <p>Técnicas e produtos que preservam a pintura e garantem durabilidade do acabamento.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h4>Disciplina Militar</h4>
+                    <p>Rigor na execução, pontualidade e comprometimento herdados da experiência nas forças armadas.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA SECTION -->
+        <section class="cta-section">
+            <h3>Experiencie o padrão AX</h3>
+            <p>Agende agora mesmo um serviço e descubra a diferença que a atenção aos detalhes e o cuidado genuíno podem fazer pelo seu veículo.</p>
+            <a href="agendamento.html" class="btn-cta">
+                <i class="fas fa-calendar-check"></i>
+                Agendar Serviço
+            </a>
+        </section>
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer" id="contato">
+    <div class="container footer-container">
+        <div class="footer-brand">
+            <img src="images/logo2.png" alt="AX Detail">
+            <p>Estética automotiva especializada em cuidado, brilho e proteção.</p>
+        </div>
+
+        <div class="footer-box">
+            <h3><i class="fas fa-clock"></i> Funcionamento</h3>
+            <p>Segunda à Sábado</p>
+            <p><strong>08:00 às 19:00</strong></p>
+            <p class="endereco">
+                <i class="fas fa-map-marker-alt"></i>
+                Rua José Leonídio Vieira, 90<br>
+                Passa Vinte – Palhoça
+            </p>
+        </div>
+
+        <div class="footer-box">
+            <h3><i class="fas fa-phone"></i> Contato</h3>
+            <p><i class="fas fa-phone-alt"></i> +48 98864-2221</p>
+            <p><i class="fab fa-whatsapp"></i> Atendimento via WhatsApp</p>
+            <div class="footer-social">
+                <a href="https://www.instagram.com/axdetail_" target="_blank">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- BARRA FINAL -->
+<div class="footer-bottom">
+    <div class="container">
+        <p>© 2026 <strong>AX Detail</strong> — Todos os direitos reservados.</p>
+        
+        <div class="dev">
+            <span>Desenvolvido por</span>
+            <a href="https://www.gatedev.com.br" target="_blank">
+                <img src="images/gate.png" alt="Gate Development">
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Scroll para navbar fixa
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 80);
+    });
+
+    // Ativar link ativo na navegação
+    document.addEventListener('DOMContentLoaded', function() {
+        const currentPage = window.location.pathname.split('/').pop();
+        const navLinks = document.querySelectorAll('.nav ul li a');
+        
+        navLinks.forEach(link => {
+            if (link.getAttribute('href') === currentPage || 
+                (currentPage === 'about.html' && link.getAttribute('href') === 'about.html')) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+    });
+</script>
+<script>
+// Menu Mobile Simples
+document.addEventListener('DOMContentLoaded', function() {
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    
+    if (menuToggle && mainNav) {
+        menuToggle.addEventListener('click', function() {
+            mainNav.classList.toggle('active');
+        });
+        
+        // Fechar menu ao clicar em links
+        mainNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function() {
+                mainNav.classList.remove('active');
+            });
+        });
+    }
+});
+</script>
+</body>
+</html>
