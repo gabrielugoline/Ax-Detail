@@ -124,6 +124,109 @@
             margin-bottom: 40px;
         }
 
+        /* Adicione ao seu CSS existente */
+.multi-service-selection {
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.service-option.multi {
+    position: relative;
+    padding-right: 40px;
+}
+
+.service-option.multi .service-checkbox {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 2px solid var(--green);
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.service-option.multi .service-checkbox.checked {
+    background: var(--green);
+}
+
+.service-option.multi .service-checkbox.checked::after {
+    content: '✓';
+    color: #000;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.service-option.multi.selected {
+    border-color: var(--green);
+    background: rgba(91, 192, 104, 0.1);
+}
+
+.selected-services-list {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 15px;
+    margin: 15px 0;
+    display: none;
+}
+
+.selected-services-list.active {
+    display: block;
+}
+
+.selected-service-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.selected-service-item:last-child {
+    border-bottom: none;
+}
+
+.remove-service {
+    color: #ff4757;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 5px;
+    border-radius: 4px;
+}
+
+.remove-service:hover {
+    background: rgba(255, 71, 87, 0.1);
+}
+
+.total-price-display {
+    background: rgba(91, 192, 104, 0.1);
+    border: 2px solid var(--green);
+    border-radius: 12px;
+    padding: 15px;
+    margin: 15px 0;
+    text-align: center;
+}
+
+.total-price-display .label {
+    font-size: 14px;
+    color: #aaa;
+    margin-bottom: 5px;
+}
+
+.total-price-display .value {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--green);
+}
+
         .page-header h1 {
             font-size: 36px;
             background: linear-gradient(45deg, #5BC068, #4CAF50);
@@ -912,11 +1015,21 @@ select.form-control {
 
             <!-- SERVICE SELECTION -->
             <div class="form-group">
-                <label>Selecione o Serviço <span class="required">*</span></label>
-                <div class="service-options" id="serviceOptions">
+                <label>Selecione um ou mais Serviços <span class="required">*</span></label>
+                 <div class="service-options multi-service-selection" id="serviceOptions">
                     <!-- Serviços serão gerados via JavaScript -->
                 </div>
             </div>
+
+            <!-- Lista de serviços selecionados -->
+<div id="selectedServicesList" class="selected-services-list">
+    <h4>Serviços Selecionados:</h4>
+    <div id="selectedServicesContainer"></div>
+    <div class="total-price-display">
+        <div class="label">Valor Total:</div>
+        <div class="value" id="totalPriceValue">R$ 0,00</div>
+    </div>
+</div>
 
             <!-- VEHICLE TYPE SELECTION -->
             <div id="vehicleTypeSection" class="vehicle-type-section">
@@ -1007,7 +1120,7 @@ select.form-control {
         <div id="successMessage" class="success-message">
             <i class="fas fa-check-circle"></i>
             <h3>Agendamento Solicitado!</h3>
-            <p>Recebemos sua solicitação de agendamento. Nossa equipe entrará em contato em até 30 minutos para confirmar os detalhes do serviço.</p>
+             <p>Solicitamos <strong id="quantidadeServicos">0</strong> serviço(s) para seu veículo. Nossa equipe entrará em contato em até 30 minutos para confirmar os detalhes.</p>
             <a href="https://wa.me/5548988642221" class="btn btn-submit" target="_blank" style="display: inline-flex; text-decoration: none;">
                 <i class="fab fa-whatsapp"></i>
                 Falar no WhatsApp
@@ -1176,9 +1289,9 @@ const servicos = {
 };
 
         // Estado da aplicação
-        let servicoSelecionado = null;
+        let servicosSelecionados = []; // Array para múltiplos serviços
         let tipoVeiculoSelecionado = null;
-        let valorFinal = 0;
+        let valorTotal = 0;
 
         // Elementos DOM
         const serviceOptions = document.getElementById('serviceOptions');
@@ -1262,104 +1375,243 @@ document.getElementById('horario').addEventListener('change', async function() {
 
         // Gerar opções de serviços
         function gerarOpcoesServicos() {
-            serviceOptions.innerHTML = '';
-            
-            for (const [id, servico] of Object.entries(servicos)) {
-                const option = document.createElement('div');
-                option.className = 'service-option';
-                option.dataset.id = id;
-                
-                const precos = Object.values(servico.tiposVeiculo).map(v => v.preco);
-                const precoMinimo = Math.min(...precos);
-                
-                option.innerHTML = `
-                    <div class="service-icon"><i class="${servico.icon}"></i></div>
-                    <div class="service-name">${servico.nome}</div>
-                    <div class="service-desc">${servico.descricao}</div>
-                    <div class="service-price">A partir de R$ ${precoMinimo.toFixed(2)}</div>
-                `;
-                
-                option.addEventListener('click', () => selecionarServico(id));
-                serviceOptions.appendChild(option);
+    serviceOptions.innerHTML = '';
+    
+    for (const [id, servico] of Object.entries(servicos)) {
+        const option = document.createElement('div');
+        option.className = 'service-option multi';
+        option.dataset.id = id;
+        
+        const precos = Object.values(servico.tiposVeiculo).map(v => v.preco);
+        const precoMinimo = Math.min(...precos);
+        
+        option.innerHTML = `
+            <div class="service-icon"><i class="${servico.icon}"></i></div>
+            <div class="service-name">${servico.nome}</div>
+            <div class="service-desc">${servico.descricao}</div>
+            <div class="service-price">A partir de R$ ${precoMinimo.toFixed(2)}</div>
+            <div class="service-checkbox"></div>
+        `;
+        
+        option.addEventListener('click', (e) => {
+            if (!e.target.classList.contains('service-checkbox')) {
+                toggleServico(id, servico);
             }
-        }
-
-        function selecionarServico(id) {
-            document.querySelectorAll('.service-option').forEach(opt => {
-                opt.classList.remove('selected');
-            });
-            
-            const option = document.querySelector(`.service-option[data-id="${id}"]`);
-            option.classList.add('selected');
-            
-            servicoSelecionado = servicos[id];
-            mostrarTiposVeiculo(id);
-        }
-
-        function mostrarTiposVeiculo(servicoId) {
-            const servico = servicos[servicoId];
-            vehicleTypeOptions.innerHTML = '';
-            
-            for (const [id, tipo] of Object.entries(servico.tiposVeiculo)) {
-                const option = document.createElement('div');
-                option.className = 'vehicle-type-option';
-                option.dataset.id = id;
-                
-                option.innerHTML = `
-                    <div class="vehicle-icon"><i class="${tipo.icon}"></i></div>
-                    <div class="vehicle-name">${tipo.nome}</div>
-                    <div class="vehicle-price">R$ ${tipo.preco.toFixed(2)}</div>
-                `;
-                
-                option.addEventListener('click', () => selecionarTipoVeiculo(id, tipo));
-                vehicleTypeOptions.appendChild(option);
-            }
-            
-            vehicleTypeSection.style.display = 'block';
-            finalPriceDisplay.style.display = 'none';
-            submitButton.disabled = true;
-        }
-
-        function selecionarTipoVeiculo(id, tipo) {
-            document.querySelectorAll('.vehicle-type-option').forEach(opt => {
-                opt.classList.remove('selected');
-            });
-            
-            const option = document.querySelector(`.vehicle-type-option[data-id="${id}"]`);
-            option.classList.add('selected');
-            
-            tipoVeiculoSelecionado = tipo;
-            valorFinal = tipo.preco;
-            
-            finalPriceValue.textContent = `R$ ${valorFinal.toFixed(2)}`;
-            finalPriceDisplay.style.display = 'block';
-            submitButton.disabled = false;
-        }
-
-        // MÁSCARA DE TELEFONE
-        document.getElementById('whatsapp').addEventListener('input', function(e) {
-            let value = e.target.value.replace(/\D/g, '');
-
-            if (value.length > 11) {
-                value = value.substring(0, 11);
-            }
-
-            let formatted = value;
-
-            if (value.length > 0) {
-                formatted = '(' + value.substring(0, 2);
-
-                if (value.length > 2) {
-                    formatted += ') ' + value.substring(2, 7);
-                }
-
-                if (value.length > 7) {
-                    formatted += '-' + value.substring(7, 11);
-                }
-            }
-
-            e.target.value = formatted;
         });
+        
+        const checkbox = option.querySelector('.service-checkbox');
+        checkbox.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleServico(id, servico);
+        });
+        
+        serviceOptions.appendChild(option);
+    }
+}
+
+function toggleServico(id, servico) {
+    const index = servicosSelecionados.findIndex(s => s.id === id);
+    const option = document.querySelector(`.service-option[data-id="${id}"]`);
+    const checkbox = option.querySelector('.service-checkbox');
+    
+    if (index === -1) {
+        servicosSelecionados.push({
+            id: id,
+            nome: servico.nome,
+            descricao: servico.descricao,
+            icon: servico.icon
+        });
+        option.classList.add('selected');
+        checkbox.classList.add('checked');
+    } else {
+        servicosSelecionados.splice(index, 1);
+        option.classList.remove('selected');
+        checkbox.classList.remove('checked');
+    }
+    
+    atualizarListaServicosSelecionados();
+    
+    if (servicosSelecionados.length > 0) {
+        mostrarTiposVeiculoParaMultiplosServicos();
+    } else {
+        vehicleTypeSection.style.display = 'none';
+        document.getElementById('selectedServicesList').classList.remove('active');
+        submitButton.disabled = true;
+    }
+}
+
+function atualizarListaServicosSelecionados() {
+    const container = document.getElementById('selectedServicesContainer');
+    const listContainer = document.getElementById('selectedServicesList');
+    
+    container.innerHTML = '';
+    
+    if (servicosSelecionados.length === 0) {
+        listContainer.classList.remove('active');
+        return;
+    }
+    
+    listContainer.classList.add('active');
+    
+    servicosSelecionados.forEach((servico, index) => {
+        const item = document.createElement('div');
+        item.className = 'selected-service-item';
+        item.innerHTML = `
+            <div>
+                <strong>${servico.nome}</strong>
+                <div style="font-size: 12px; color: #aaa;">${servico.descricao}</div>
+            </div>
+            <button type="button" class="remove-service" data-index="${index}">
+                <i class="fas fa-times"></i>
+            </button>
+        `;
+        container.appendChild(item);
+    });
+    
+    document.querySelectorAll('.remove-service').forEach(button => {
+        button.addEventListener('click', function() {
+            const index = parseInt(this.dataset.index);
+            const servicoId = servicosSelecionados[index].id;
+            const option = document.querySelector(`.service-option[data-id="${servicoId}"]`);
+            const checkbox = option.querySelector('.service-checkbox');
+            
+            servicosSelecionados.splice(index, 1);
+            option.classList.remove('selected');
+            checkbox.classList.remove('checked');
+            
+            atualizarListaServicosSelecionados();
+            recalcularPrecoTotal();
+            
+            if (servicosSelecionados.length > 0) {
+                mostrarTiposVeiculoParaMultiplosServicos();
+            } else {
+                vehicleTypeSection.style.display = 'none';
+                submitButton.disabled = true;
+            }
+        });
+    });
+}
+
+function mostrarTiposVeiculoParaMultiplosServicos() {
+    const primeiroServico = servicos[servicosSelecionados[0].id];
+    const tiposDisponiveis = Object.keys(primeiroServico.tiposVeiculo);
+    
+    const todosMesmosTipos = servicosSelecionados.every(servico => {
+        const s = servicos[servico.id];
+        const tipos = Object.keys(s.tiposVeiculo);
+        return JSON.stringify(tipos.sort()) === JSON.stringify(tiposDisponiveis.sort());
+    });
+    
+    if (!todosMesmosTipos) {
+        vehicleTypeOptions.innerHTML = '';
+        
+        const servicoComTodos = servicosSelecionados.find(servico => {
+            const s = servicos[servico.id];
+            return 'todos' in s.tiposVeiculo;
+        });
+        
+        if (servicoComTodos) {
+            const servico = servicos[servicoComTodos.id];
+            const tipo = servico.tiposVeiculo.todos;
+            
+            const option = document.createElement('div');
+            option.className = 'vehicle-type-option';
+            option.dataset.id = 'todos';
+            
+            option.innerHTML = `
+                <div class="vehicle-icon"><i class="${tipo.icon}"></i></div>
+                <div class="vehicle-name">${tipo.nome}</div>
+                <div class="vehicle-price">A partir de R$ ${tipo.preco.toFixed(2)}</div>
+            `;
+            
+            option.addEventListener('click', () => selecionarTipoVeiculoParaMultiplos('todos'));
+            vehicleTypeOptions.appendChild(option);
+        }
+    } else {
+        vehicleTypeOptions.innerHTML = '';
+        
+        for (const [id, tipo] of Object.entries(primeiroServico.tiposVeiculo)) {
+            const option = document.createElement('div');
+            option.className = 'vehicle-type-option';
+            option.dataset.id = id;
+            
+            option.innerHTML = `
+                <div class="vehicle-icon"><i class="${tipo.icon}"></i></div>
+                <div class="vehicle-name">${tipo.nome}</div>
+                <div class="vehicle-price">R$ ${tipo.preco.toFixed(2)}</div>
+            `;
+            
+            option.addEventListener('click', () => selecionarTipoVeiculoParaMultiplos(id));
+            vehicleTypeOptions.appendChild(option);
+        }
+    }
+    
+    vehicleTypeSection.style.display = 'block';
+    submitButton.disabled = true;
+}
+
+function selecionarTipoVeiculoParaMultiplos(tipoId) {
+    document.querySelectorAll('.vehicle-type-option').forEach(opt => {
+        opt.classList.remove('selected');
+    });
+    
+    const option = document.querySelector(`.vehicle-type-option[data-id="${tipoId}"]`);
+    option.classList.add('selected');
+    
+    recalcularPrecoTotal(tipoId);
+    
+    tipoVeiculoSelecionado = {
+        id: tipoId,
+        nome: servicos[servicosSelecionados[0].id].tiposVeiculo[tipoId]?.nome || 'Todos os tipos'
+    };
+    
+    submitButton.disabled = false;
+}
+
+function recalcularPrecoTotal(tipoId = null) {
+    valorTotal = 0;
+    
+    servicosSelecionados.forEach(servicoSelecionado => {
+        const servico = servicos[servicoSelecionado.id];
+        
+        if (tipoId && tipoId in servico.tiposVeiculo) {
+            valorTotal += servico.tiposVeiculo[tipoId].preco;
+        } else if ('todos' in servico.tiposVeiculo) {
+            valorTotal += servico.tiposVeiculo.todos.preco;
+        } else {
+            const precos = Object.values(servico.tiposVeiculo).map(v => v.preco);
+            valorTotal += Math.min(...precos);
+        }
+    });
+    
+    document.getElementById('totalPriceValue').textContent = `R$ ${valorTotal.toFixed(2)}`;
+    document.getElementById('finalPriceValue').textContent = `R$ ${valorTotal.toFixed(2)}`;
+}
+
+// MÁSCARA DE TELEFONE (mantida igual)
+document.getElementById('whatsapp').addEventListener('input', function(e) {
+    let value = e.target.value.replace(/\D/g, '');
+
+    if (value.length > 11) {
+        value = value.substring(0, 11);
+    }
+
+    let formatted = value;
+
+    if (value.length > 0) {
+        formatted = '(' + value.substring(0, 2);
+
+        if (value.length > 2) {
+            formatted += ') ' + value.substring(2, 7);
+        }
+
+        if (value.length > 7) {
+            formatted += '-' + value.substring(7, 11);
+        }
+    }
+
+    e.target.value = formatted;
+});
 
         
 
@@ -1368,7 +1620,7 @@ document.getElementById('horario').addEventListener('change', async function() {
             return 'APP_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
         }
 
-        // ENVIAR PARA FIREBASE (VERSÃO COM TIMEOUT)
+       // ENVIAR PARA FIREBASE (VERSÃO COM TIMEOUT)
 async function enviarParaFirebase(dados) {
     return new Promise(async (resolve, reject) => {
         try {
@@ -1377,9 +1629,13 @@ async function enviarParaFirebase(dados) {
             // Gerar ID único
             const appointmentId = gerarIdAgendamento();
             
-            // Preparar dados
+            // Preparar dados com serviços detalhados
             const dadosCompletos = {
                 ...dados,
+                servicosDetalhados: servicosSelecionados.map(s => ({
+                    id: s.id,
+                    nome: s.nome
+                })),
                 id: appointmentId,
                 dataCadastro: new Date().toISOString(),
                 status: 'pending'
@@ -1409,7 +1665,7 @@ async function enviarParaFirebase(dados) {
     });
 }
 
-        // SUBMIT DO FORMULÁRIO (VERSÃO CORRIGIDA)
+        // SUBMIT DO FORMULÁRIO (VERSÃO CORRIGIDA PARA MÚLTIPLOS SERVIÇOS)
 submitButton.addEventListener('click', async function() {
     // Validações finais
     const nome = document.getElementById('nome').value.trim();
@@ -1428,7 +1684,8 @@ submitButton.addEventListener('click', async function() {
     const whatsappNumeros = whatsapp.replace(/\D/g, '');
     if (!whatsapp || whatsappNumeros.length < 10) errors.push('WhatsApp válido é obrigatório');
     
-    if (!servicoSelecionado) errors.push('Selecione um serviço');
+    // CORREÇÃO: Verificar servicosSelecionados em vez de servicoSelecionado
+    if (servicosSelecionados.length === 0) errors.push('Selecione pelo menos um serviço');
     if (!tipoVeiculoSelecionado) errors.push('Selecione o tipo de veículo');
     if (!data) errors.push('Selecione uma data');
     if (!horario) errors.push('Selecione um horário');
@@ -1446,9 +1703,9 @@ submitButton.addEventListener('click', async function() {
     const dadosAgendamento = {
         nome: nome,
         whatsapp: whatsapp,
-        servico: servicoSelecionado.nome,
+        servico: servicosSelecionados.map(s => s.nome).join(', '), // Lista de serviços
         tipoVeiculo: tipoVeiculoSelecionado.nome,
-        valor: valorFinal,
+        valor: valorTotal, // Usar valorTotal em vez de valorFinal
         data: data,
         horario: horario,
         marca: marca || '',
@@ -1471,6 +1728,9 @@ submitButton.addEventListener('click', async function() {
         document.querySelectorAll('.form-step').forEach(step => {
             step.style.display = 'none';
         });
+        
+        // Atualizar quantidade de serviços na mensagem de sucesso
+        document.getElementById('quantidadeServicos').textContent = servicosSelecionados.length;
         successMessage.style.display = 'block';
         
         // Atualizar step indicator
@@ -1493,6 +1753,9 @@ submitButton.addEventListener('click', async function() {
         document.querySelectorAll('.form-step').forEach(step => {
             step.style.display = 'none';
         });
+        
+        // Atualizar quantidade de serviços na mensagem de sucesso
+        document.getElementById('quantidadeServicos').textContent = servicosSelecionados.length;
         successMessage.style.display = 'block';
         
         // Atualizar step indicator
@@ -1595,38 +1858,43 @@ document.getElementById('data').addEventListener('change', async function() {
 });
 
         function resetForm() {
-            // Reset dos campos
-            document.getElementById('nome').value = '';
-            document.getElementById('whatsapp').value = '';
-            document.getElementById('email').value = '';
-            document.getElementById('data').value = '';
-            document.getElementById('horario').selectedIndex = 0;
-            document.getElementById('marca').value = '';
-            document.getElementById('modelo').value = '';
-            document.getElementById('ano').value = '';
-            document.getElementById('cor').value = '';
+    // Reset dos campos
+    document.getElementById('nome').value = '';
+    document.getElementById('whatsapp').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('data').value = '';
+    document.getElementById('horario').selectedIndex = 0;
+    document.getElementById('marca').value = '';
+    document.getElementById('modelo').value = '';
+    document.getElementById('ano').value = '';
+    document.getElementById('cor').value = '';
 
-            
-            // Reset das seleções
-            servicoSelecionado = null;
-            tipoVeiculoSelecionado = null;
-            valorFinal = 0;
-            
-            document.querySelectorAll('.service-option').forEach(opt => {
-                opt.classList.remove('selected');
-            });
-            document.querySelectorAll('.vehicle-type-option').forEach(opt => {
-                opt.classList.remove('selected');
-            });
-            
-            vehicleTypeSection.style.display = 'none';
-            finalPriceDisplay.style.display = 'none';
-            successMessage.style.display = 'none';
-            submitButton.disabled = true;
-            
-            // Voltar para step 1
-            mudarStep(1);
-        }
+    
+    // Reset das seleções
+    servicosSelecionados = []; // Resetar array de serviços
+    tipoVeiculoSelecionado = null;
+    valorTotal = 0; // Usar valorTotal
+    
+    document.querySelectorAll('.service-option').forEach(opt => {
+        opt.classList.remove('selected');
+        // Resetar checkboxes
+        const checkbox = opt.querySelector('.service-checkbox');
+        if (checkbox) checkbox.classList.remove('checked');
+    });
+    document.querySelectorAll('.vehicle-type-option').forEach(opt => {
+        opt.classList.remove('selected');
+    });
+    
+    // Resetar lista de serviços selecionados
+    document.getElementById('selectedServicesList').classList.remove('active');
+    vehicleTypeSection.style.display = 'none';
+    finalPriceDisplay.style.display = 'none';
+    successMessage.style.display = 'none';
+    submitButton.disabled = true;
+    
+    // Voltar para step 1
+    mudarStep(1);
+}
 
         // Inicializar
         gerarOpcoesServicos();
