@@ -467,15 +467,17 @@ select option:disabled {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 10px;
-    color: #333; /* ← Mude para preto/cinza escuro */
+    color: #ffffff; /* ← Mude para preto/cinza escuro */
     font-size: 15px;
     transition: all 0.3s ease;
 }
 
+
 /* Para campos de data que ficam brancos */
 input[type="date"] {
-    color: #333;
+    color: #ffffff;
 }
+
 
 /* CORREÇÃO PARA CAMPOS COM TEXTO VISÍVEL */
 .form-control,
@@ -489,18 +491,18 @@ input[type="date"] {
 #ano,
 #cor,
 #placa {
-    color: #333 !important;
+    color: #ffffff !important;
 }
 
 /* Para selects */
 select {
-    color: #333 !important;
+    color: #ffffff !important;
 }
 
 /* Para opções dentro do select */
 select option {
-    color: #333;
-    background-color: #fff;
+    color: #ffffff;
+    background-color: #333;
 }
 
 /* Para input date que fica branco no Chrome */
@@ -508,17 +510,17 @@ input[type="date"]::-webkit-datetime-edit-text,
 input[type="date"]::-webkit-datetime-edit-month-field,
 input[type="date"]::-webkit-datetime-edit-day-field,
 input[type="date"]::-webkit-datetime-edit-year-field {
-    color: #333 !important;
+    color: #ffffff !important;
 }
 
 /* Para selects que ficam brancos */
 select.form-control {
-    color: #333;
+    color: #ffffff;
 }
 
 /* Para o placeholder também */
 .form-control::placeholder {
-    color: #666; /* Cinza médio para placeholder */
+    color: #ffffff; /* Cinza médio para placeholder */
 }
 
         .form-control:focus {
